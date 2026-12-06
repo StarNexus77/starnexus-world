@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Starnexus World — Birleşik Çalışma Alanı</title>
   <meta name="theme-color" content="#090d16" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Starnexus World" />
@@ -2220,13 +2221,16 @@ function doPost(e) {
          ------------------------------------------------------------------------ */
       function initPWAManifest() {
         try {
+          if (!/^https?:$/.test(window.location.protocol)) return;
           const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6366f1"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#090d16"/><path d="M256 72 L302 210 L440 256 L302 302 L256 440 L210 302 L72 256 L210 210 Z" fill="url(#g)"/><circle cx="256" cy="256" r="36" fill="#ffffff"/></svg>`;
           const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+          const startUrl = window.location.origin + window.location.pathname;
           const manifest = {
+            id: startUrl,
             name: 'Starnexus World',
             short_name: 'Starnexus',
             description: 'FirstBlock, Voice to Chat ve Starnexus Notes birleşik çalışma alanı.',
-            start_url: '.',
+            start_url: startUrl,
             display: 'standalone',
             background_color: '#090d16',
             theme_color: '#090d16',
@@ -2606,7 +2610,6 @@ function doPost(e) {
         iframe.src = app.url;
         iframe.title = app.name;
         iframe.setAttribute('allow', 'microphone; camera; clipboard-read; clipboard-write; fullscreen; autoplay; display-capture');
-        iframe.setAttribute('allowfullscreen', '');
         iframe.addEventListener('load', () => {
           loader.classList.add('hidden');
         });
