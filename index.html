@@ -677,6 +677,16 @@
       font-weight: 600;
     }
 
+    .drive-error-box {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--accent-danger);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
     .input-with-action {
       position: relative;
       display: flex;
@@ -1990,6 +2000,8 @@
           <span id="drive-modal-last-sync" style="color:var(--text-muted);">Son eşitleme: —</span>
         </div>
 
+        <div id="drive-modal-error" class="drive-error-box" style="display:none;"></div>
+
         <form id="drive-config-form" style="display:flex;flex-direction:column;gap:14px;">
           <div class="form-group">
             <label for="drive-script-url">Apps Script Web Uygulaması URL'si</label>
@@ -2029,9 +2041,10 @@
           </summary>
           <div class="drive-details-body">
             <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">
-              1. <strong>script.google.com</strong> adresinde yeni bir proje açın ve aşağıdaki kodu yapıştırın.<br />
+              <strong>Önemli:</strong> Starnexus Notes için kullandığınız URL'yi burada kullanmayın.<br />
+              1. <strong>script.google.com</strong> adresinde <strong>Yeni Proje</strong> oluşturun ve aşağıdaki kodu yapıştırın.<br />
               2. <code>APP_PIN</code> değerini kendi şifrenizle değiştirin.<br />
-              3. <strong>Dağıt &rarr; Yeni dağıtım &rarr; Web uygulaması</strong> (Erişimi olanlar: <em>Herkes</em>) olarak yayınlayıp URL'yi yukarıya yapıştırın.
+              3. <strong>Dağıt &rarr; Yeni dağıtım &rarr; Web uygulaması</strong> (Erişimi olanlar: <em>Herkes</em>) olarak yayınlayıp oluşan <strong>yeni</strong> URL'yi yukarıya yapıştırın.
             </p>
             <pre id="apps-script-code" class="code-box">const APP_PIN = '1234'; // Kendi güvenlik PIN kodunuzu yazın
 const FOLDER_NAME = 'StarnexusWorld';
@@ -2069,7 +2082,7 @@ function doPost(e) {
 
     if (action === 'ping') {
       const file = getConfigFile(folder);
-      return jsonResponse({ ok: true, folder: FOLDER_NAME, hasConfig: Boolean(file) });
+      return jsonResponse({ ok: true, service: 'StarnexusWorld', folder: FOLDER_NAME, hasConfig: Boolean(file) });
     }
 
     if (action === 'pull') {
@@ -2333,6 +2346,18 @@ function doPost(e) {
         updateDriveUI();
       }
 
+      function setDriveModalError(message = '') {
+        const box = document.getElementById('drive-modal-error');
+        if (!box) return;
+        if (message) {
+          box.textContent = message;
+          box.style.display = 'block';
+        } else {
+          box.textContent = '';
+          box.style.display = 'none';
+        }
+      }
+
       function updateDriveUI() {
         const pill = document.getElementById('drive-sync-pill');
         const pillLabel = document.getElementById('drive-pill-label');
@@ -2409,7 +2434,11 @@ function doPost(e) {
 
         const json = await res.json();
         if (!json || json.ok === false) {
-          throw new Error((json && json.error) || 'Drive isteği başarısız oldu.');
+          const rawErr = (json && json.error) || 'Drive isteği başarısız oldu.';
+          if (/geçersiz işlem/i.test(rawErr) && /(push|pull|ping)/i.test(rawErr)) {
+            throw new Error("Yanlış Apps Script URL'si (Starnexus Notes URL'si kullanılıyor olabilir). Lütfen aşağıdaki Kod.gs ile script.google.com'da YENİ bir Web Uygulaması oluşturup onun URL'sini girin.");
+          }
+          throw new Error(rawErr);
         }
         return json;
       }
@@ -2477,6 +2506,7 @@ function doPost(e) {
 
       async function pullFromDrive({ silent = false, isStartup = false } = {}) {
         if (!isDriveConfigured()) return false;
+        setDriveModalError('');
         setDriveStatus('syncing');
         try {
           const res = await driveRequest('pull');
@@ -2510,6 +2540,7 @@ function doPost(e) {
           return true;
         } catch (err) {
           setDriveStatus('error');
+          setDriveModalError(`Drive çekme hatası: ${err.message}`);
           if (!silent) showToast(`Drive çekme hatası: ${err.message}`);
           return false;
         }
@@ -2517,6 +2548,7 @@ function doPost(e) {
 
       async function pushToDrive({ silent = false } = {}) {
         if (!isDriveConfigured()) return false;
+        setDriveModalError('');
         setDriveStatus('syncing');
         try {
           await driveRequest('push', buildCloudPayload());
@@ -2527,6 +2559,7 @@ function doPost(e) {
           return true;
         } catch (err) {
           setDriveStatus('error');
+          setDriveModalError(`Drive kaydetme hatası: ${err.message}`);
           if (!silent) showToast(`Drive kaydetme hatası: ${err.message}`);
           return false;
         }
@@ -2544,6 +2577,7 @@ function doPost(e) {
         document.getElementById('drive-script-url').value = driveConfig.scriptUrl || '';
         document.getElementById('drive-pin-input').value = driveConfig.pin || '';
         document.getElementById('drive-autosync-check').checked = driveConfig.autoSync !== false;
+        setDriveModalError('');
         updateDriveUI();
         openModal('drive-sync-modal');
       }
@@ -3357,10 +3391,14 @@ function doPost(e) {
           const connectBtn = document.getElementById('drive-connect-btn');
           connectBtn.disabled = true;
           connectBtn.textContent = 'Bağlanıyor...';
+          setDriveModalError('');
           setDriveStatus('syncing');
 
           try {
             const pingRes = await driveRequest('ping', null, { scriptUrl: url, pin });
+            if (pingRes.folder !== 'StarnexusWorld') {
+              throw new Error("Bu URL Starnexus World Apps Script'ine ait değil (Starnexus Notes URL'si yapıştırılmış olabilir). Lütfen aşağıdaki Kod.gs ile script.google.com'da YENİ bir Web Uygulaması oluşturup onun URL'sini girin.");
+            }
             driveConfig.scriptUrl = url;
             driveConfig.pin = pin;
             driveConfig.autoSync = autoSync;
@@ -3374,6 +3412,7 @@ function doPost(e) {
             }
           } catch (err) {
             setDriveStatus('error');
+            setDriveModalError(err.message);
             showToast(`Bağlantı hatası: ${err.message}`);
           } finally {
             connectBtn.disabled = false;
