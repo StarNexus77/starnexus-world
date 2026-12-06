@@ -566,6 +566,207 @@
       color: var(--text-primary);
     }
 
+    /* Drive Sync Status Pill */
+    .drive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+
+    .drive-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .drive-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .drive-pill.synced {
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .drive-pill.synced .drive-pill-dot {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+    }
+
+    .drive-pill.syncing {
+      border-color: rgba(99, 102, 241, 0.4);
+      color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .drive-pill.syncing .drive-pill-dot {
+      background: var(--accent-primary);
+    }
+
+    .drive-pill.syncing svg {
+      animation: spin 1.1s linear infinite;
+    }
+
+    .drive-pill.error {
+      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--accent-danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .drive-pill.error .drive-pill-dot {
+      background: var(--accent-danger);
+    }
+
+    /* Drive Sync Modal Extras */
+    .isolation-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .isolation-banner strong {
+      color: var(--accent-emerald);
+    }
+
+    .isolation-banner code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .drive-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+    }
+
+    .drive-status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .input-with-action {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-action .form-input {
+      padding-right: 40px;
+    }
+
+    .input-action-btn {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .input-action-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-primary);
+      cursor: pointer;
+    }
+
+    .drive-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drive-details {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .drive-details summary {
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-primary);
+    }
+
+    .drive-details-body {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .code-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      max-height: 220px;
+      white-space: pre;
+    }
+
     .kbd {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -1412,8 +1613,13 @@
 
       .url-badge,
       .cmd-trigger .cmd-label,
-      .cmd-trigger .kbd {
+      .cmd-trigger .kbd,
+      .drive-pill .drive-pill-label {
         display: none;
+      }
+
+      .drive-pill {
+        padding: 0 9px;
       }
 
       .dashboard-view {
@@ -1503,6 +1709,16 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </div>
         </div>
+        <div id="sidebar-drive-btn" class="nav-item" title="Google Drive Senkronizasyonu">
+          <div class="nav-icon-wrap" style="--item-accent: #10b981;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <span id="sidebar-drive-dot" class="status-dot"></span>
+          </div>
+          <div class="nav-item-text">
+            <span class="nav-item-title">Drive Senkronizasyonu</span>
+            <span id="sidebar-drive-sub" class="nav-item-sub">Bağlı Değil</span>
+          </div>
+        </div>
         <div id="sidebar-manage-btn" class="nav-item" title="Uygulamaları Yönet & Yedekle">
           <div class="nav-icon-wrap">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -1545,6 +1761,12 @@
         </div>
 
         <div class="topbar-right">
+          <button id="drive-sync-pill" class="drive-pill" title="Google Drive Senkronizasyon Ayarları">
+            <span class="drive-pill-dot"></span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <span id="drive-pill-label" class="drive-pill-label">Drive Bağla</span>
+          </button>
+
           <button id="cmd-open-btn" class="cmd-trigger" title="Komut Paleti (Ctrl+K)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span class="cmd-label">Hızlı Ara...</span>
@@ -1595,6 +1817,10 @@
               <button id="qa-add-app-btn" class="btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 Yeni Uygulama Ekle
+              </button>
+              <button id="qa-drive-btn" class="btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+                Google Drive Eşitle
               </button>
               <button id="qa-backup-btn" class="btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1738,6 +1964,146 @@
     </div>
   </div>
 
+  <!-- Google Drive Sync Modal -->
+  <div id="drive-sync-modal" class="modal-backdrop">
+    <div class="modal" style="max-width: 600px;">
+      <div class="modal-header">
+        <h2>Google Drive Senkronizasyonu</h2>
+        <button class="icon-btn close-modal-btn" data-close="drive-sync-modal" title="Kapat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="isolation-banner">
+          <svg width="18" height="18" style="flex-shrink:0;margin-top:2px;color:var(--accent-emerald);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <strong>Tam İzolasyon:</strong> Starnexus World verileriniz Google Drive'da tamamen ayrı bir klasörde (<code>StarnexusWorld/starnexus_world_config.json</code>) saklanır. Buraya eklediğiniz siteler <strong>Starnexus Notes</strong> uygulamasında kesinlikle görünmez.
+          </div>
+        </div>
+
+        <div class="drive-status-bar">
+          <div class="drive-status-left">
+            <span id="drive-modal-dot" class="drive-pill-dot"></span>
+            <span id="drive-modal-status-text">Bağlı Değil</span>
+          </div>
+          <span id="drive-modal-last-sync" style="color:var(--text-muted);">Son eşitleme: —</span>
+        </div>
+
+        <form id="drive-config-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-group">
+            <label for="drive-script-url">Apps Script Web Uygulaması URL'si</label>
+            <input type="url" id="drive-script-url" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" required />
+          </div>
+
+          <div class="form-group">
+            <label for="drive-pin-input">Güvenlik PIN Kodu</label>
+            <div class="input-with-action">
+              <input type="password" id="drive-pin-input" class="form-input" placeholder="Kod.gs içinde belirlediğiniz PIN" required autocomplete="off" />
+              <button type="button" id="drive-pin-toggle" class="input-action-btn" title="PIN'i Göster/Gizle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="drive-autosync-check" checked />
+            <span>Otomatik Eşitleme (Açılışta çek, değişiklikte kaydet)</span>
+          </label>
+
+          <div class="drive-actions-row">
+            <button type="submit" id="drive-connect-btn" class="btn btn-primary" style="flex:1;">Bağlan & Kaydet</button>
+          </div>
+        </form>
+
+        <div class="drive-actions-row">
+          <button type="button" id="drive-pull-btn" class="btn" style="flex:1;">Drive'dan Çek</button>
+          <button type="button" id="drive-push-btn" class="btn" style="flex:1;">Drive'a Gönder</button>
+          <button type="button" id="drive-disconnect-btn" class="btn btn-danger">Bağlantıyı Kes</button>
+        </div>
+
+        <details class="drive-details">
+          <summary>
+            <span>Apps Script Kurulum Kodu (Kod.gs) — Ayrı Klasör</span>
+            <span style="font-size:11.5px;color:var(--text-muted);">Aç / Kapat</span>
+          </summary>
+          <div class="drive-details-body">
+            <p style="font-size:12px;color:var(--text-secondary);margin-top:10px;">
+              1. <strong>script.google.com</strong> adresinde yeni bir proje açın ve aşağıdaki kodu yapıştırın.<br />
+              2. <code>APP_PIN</code> değerini kendi şifrenizle değiştirin.<br />
+              3. <strong>Dağıt &rarr; Yeni dağıtım &rarr; Web uygulaması</strong> (Erişimi olanlar: <em>Herkes</em>) olarak yayınlayıp URL'yi yukarıya yapıştırın.
+            </p>
+            <pre id="apps-script-code" class="code-box">const APP_PIN = '1234'; // Kendi güvenlik PIN kodunuzu yazın
+const FOLDER_NAME = 'StarnexusWorld';
+const CONFIG_FILE_NAME = 'starnexus_world_config.json';
+
+function getOrCreateFolder() {
+  const folders = DriveApp.getFoldersByName(FOLDER_NAME);
+  return folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
+}
+
+function getConfigFile(folder) {
+  const files = folder.getFilesByName(CONFIG_FILE_NAME);
+  return files.hasNext() ? files.next() : null;
+}
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  return jsonResponse({ ok: true, service: 'StarnexusWorld Drive Bridge', folder: FOLDER_NAME });
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents || '{}');
+    if (String(body.pin || '') !== String(APP_PIN)) {
+      return jsonResponse({ ok: false, error: 'Geçersiz PIN kodu.' });
+    }
+
+    const folder = getOrCreateFolder();
+    const action = body.action;
+
+    if (action === 'ping') {
+      const file = getConfigFile(folder);
+      return jsonResponse({ ok: true, folder: FOLDER_NAME, hasConfig: Boolean(file) });
+    }
+
+    if (action === 'pull') {
+      const file = getConfigFile(folder);
+      if (!file) return jsonResponse({ ok: true, data: null });
+      const text = file.getBlob().getDataAsString('UTF-8');
+      return jsonResponse({ ok: true, data: text ? JSON.parse(text) : null });
+    }
+
+    if (action === 'push') {
+      const payload = JSON.stringify(body.data || {}, null, 2);
+      const file = getConfigFile(folder);
+      if (file) {
+        file.setContent(payload);
+      } else {
+        folder.createFile(CONFIG_FILE_NAME, payload, MimeType.PLAIN_TEXT);
+      }
+      return jsonResponse({ ok: true, savedAt: Date.now() });
+    }
+
+    return jsonResponse({ ok: false, error: 'Bilinmeyen işlem.' });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err) });
+  }
+}</pre>
+            <button type="button" id="copy-apps-script-btn" class="btn" style="align-self:flex-start;padding:7px 12px;font-size:12.5px;">Kodu Kopyala</button>
+          </div>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <button class="btn close-modal-btn" data-close="drive-sync-modal">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Command Palette Modal -->
   <div id="cmd-modal" class="modal-backdrop">
     <div class="modal cmd-modal">
@@ -1755,7 +2121,7 @@
 
   <script>
     /* ==========================================================================
-       STARNEXUS World — CORE APPLICATION ENGINE
+       STARNEXUS WORLD — CORE APPLICATION ENGINE
        ========================================================================== */
     (function () {
       'use strict';
@@ -1764,6 +2130,8 @@
          1. CONSTANTS, ICONS & DEFAULT CONFIGURATION
          ------------------------------------------------------------------------ */
       const STORAGE_KEY = 'starnexus_hub_v1';
+      const DRIVE_CONFIG_KEY = 'starnexus_world_drive_cfg_v1';
+      const DEFAULT_DRIVE_SCRIPT_URL = '';
 
       const ICONS = {
         blocks: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 13v8M13 17h8"/></svg>',
@@ -1822,8 +2190,19 @@
         zenMode: false,
         theme: 'dark',
         sidebarCollapsed: false,
-        scratchpad: ''
+        scratchpad: '',
+        updatedAt: 0
       };
+
+      // Isolated Google Drive Sync state
+      let driveConfig = {
+        scriptUrl: DEFAULT_DRIVE_SCRIPT_URL,
+        pin: '',
+        autoSync: true,
+        lastSyncedAt: null
+      };
+      let driveStatus = 'disconnected'; // 'disconnected' | 'syncing' | 'synced' | 'error'
+      let autoPushTimer = null;
 
       // Map of appId -> { wrapper, iframe, loader }
       const loadedIframes = new Map();
@@ -1878,16 +2257,22 @@
             state.splitRatio = typeof parsed.splitRatio === 'number' ? Math.min(80, Math.max(20, parsed.splitRatio)) : 50;
             if (parsed.splitLeftId) state.splitLeftId = parsed.splitLeftId;
             if (parsed.splitRightId) state.splitRightId = parsed.splitRightId;
+            state.updatedAt = typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0;
           } else {
             state.apps = JSON.parse(JSON.stringify(DEFAULT_APPS));
+            state.updatedAt = 0;
           }
         } catch (e) {
           state.apps = JSON.parse(JSON.stringify(DEFAULT_APPS));
+          state.updatedAt = 0;
         }
         ensureValidSplitIds();
       }
 
-      function saveState() {
+      function saveState(markUpdated = false) {
+        if (markUpdated) {
+          state.updatedAt = Date.now();
+        }
         try {
           const toSave = {
             apps: state.apps,
@@ -1896,12 +2281,267 @@
             scratchpad: state.scratchpad,
             splitRatio: state.splitRatio,
             splitLeftId: state.splitLeftId,
-            splitRightId: state.splitRightId
+            splitRightId: state.splitRightId,
+            updatedAt: state.updatedAt
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
         } catch (e) {
           console.warn('Ayarlar kaydedilemedi:', e);
         }
+        if (markUpdated) {
+          scheduleAutoPush();
+        }
+      }
+
+      function loadDriveConfig() {
+        try {
+          const raw = localStorage.getItem(DRIVE_CONFIG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            driveConfig.scriptUrl = typeof parsed.scriptUrl === 'string' && parsed.scriptUrl.trim() ? parsed.scriptUrl.trim() : DEFAULT_DRIVE_SCRIPT_URL;
+            driveConfig.pin = typeof parsed.pin === 'string' ? parsed.pin : '';
+            driveConfig.autoSync = parsed.autoSync !== false;
+            driveConfig.lastSyncedAt = typeof parsed.lastSyncedAt === 'number' ? parsed.lastSyncedAt : null;
+          }
+        } catch (e) {
+          console.warn('Drive ayarları okunamadı:', e);
+        }
+        driveStatus = isDriveConfigured() ? 'synced' : 'disconnected';
+      }
+
+      function saveDriveConfig() {
+        try {
+          localStorage.setItem(DRIVE_CONFIG_KEY, JSON.stringify(driveConfig));
+        } catch (e) {
+          console.warn('Drive ayarları kaydedilemedi:', e);
+        }
+      }
+
+      function isDriveConfigured(cfg = driveConfig) {
+        return Boolean(cfg && cfg.scriptUrl && cfg.scriptUrl.trim() && cfg.pin && cfg.pin.trim());
+      }
+
+      /* ------------------------------------------------------------------------
+         4B. ISOLATED GOOGLE DRIVE SYNC ENGINE (APPS SCRIPT + PIN)
+         ------------------------------------------------------------------------ */
+      function setDriveStatus(status) {
+        driveStatus = status;
+        updateDriveUI();
+      }
+
+      function updateDriveUI() {
+        const pill = document.getElementById('drive-sync-pill');
+        const pillLabel = document.getElementById('drive-pill-label');
+        const sideDot = document.getElementById('sidebar-drive-dot');
+        const sideSub = document.getElementById('sidebar-drive-sub');
+        const modalDot = document.getElementById('drive-modal-dot');
+        const modalText = document.getElementById('drive-modal-status-text');
+        const modalLast = document.getElementById('drive-modal-last-sync');
+        const pullBtn = document.getElementById('drive-pull-btn');
+        const pushBtn = document.getElementById('drive-push-btn');
+        const discBtn = document.getElementById('drive-disconnect-btn');
+
+        pill.classList.remove('synced', 'syncing', 'error');
+
+        let label = 'Drive Bağla';
+        let subText = 'Bağlı Değil';
+        let dotColor = 'var(--text-muted)';
+
+        if (driveStatus === 'syncing') {
+          pill.classList.add('syncing');
+          label = 'Eşitleniyor...';
+          subText = 'Eşitleniyor...';
+          dotColor = 'var(--accent-primary)';
+        } else if (driveStatus === 'synced' && isDriveConfigured()) {
+          pill.classList.add('synced');
+          label = 'Drive Eşitli';
+          subText = 'Bağlı';
+          dotColor = 'var(--accent-emerald)';
+        } else if (driveStatus === 'error') {
+          pill.classList.add('error');
+          label = 'Eşitleme Hatası';
+          subText = 'Hata';
+          dotColor = 'var(--accent-danger)';
+        }
+
+        pillLabel.textContent = label;
+        sideSub.textContent = subText;
+        sideDot.classList.toggle('loaded', isDriveConfigured() && driveStatus !== 'error');
+
+        if (modalDot && modalText && modalLast) {
+          modalDot.style.background = dotColor;
+          modalText.textContent = label;
+          modalLast.textContent = driveConfig.lastSyncedAt
+            ? `Son eşitleme: ${new Date(driveConfig.lastSyncedAt).toLocaleString('tr-TR')}`
+            : 'Son eşitleme: —';
+        }
+
+        const configured = isDriveConfigured();
+        if (pullBtn) pullBtn.disabled = !configured;
+        if (pushBtn) pushBtn.disabled = !configured;
+        if (discBtn) discBtn.disabled = !configured;
+      }
+
+      async function driveRequest(action, data = null, overrideCfg = null) {
+        const cfg = overrideCfg || driveConfig;
+        if (!isDriveConfigured(cfg)) {
+          throw new Error('Drive URL ve PIN kodu girilmelidir.');
+        }
+
+        const res = await fetch(cfg.scriptUrl.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify({
+            pin: cfg.pin.trim(),
+            action,
+            data
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Sunucu yanıt hatası (${res.status})`);
+        }
+
+        const json = await res.json();
+        if (!json || json.ok === false) {
+          throw new Error((json && json.error) || 'Drive isteği başarısız oldu.');
+        }
+        return json;
+      }
+
+      function buildCloudPayload() {
+        return {
+          apps: state.apps,
+          scratchpad: state.scratchpad,
+          theme: state.theme,
+          splitRatio: state.splitRatio,
+          splitLeftId: state.splitLeftId,
+          splitRightId: state.splitRightId,
+          updatedAt: state.updatedAt || Date.now()
+        };
+      }
+
+      function applyRemoteData(remote) {
+        if (!remote || !Array.isArray(remote.apps) || !remote.apps.length) return;
+
+        const oldUrls = new Map(state.apps.map(a => [a.id, a.url]));
+        const newIds = new Set(remote.apps.map(a => a.id));
+
+        // Remove loaded iframes whose app IDs no longer exist
+        Array.from(loadedIframes.keys()).forEach(id => {
+          if (!newIds.has(id)) {
+            const entry = loadedIframes.get(id);
+            if (entry) entry.wrapper.remove();
+            loadedIframes.delete(id);
+          }
+        });
+
+        state.apps = remote.apps;
+        if (typeof remote.scratchpad === 'string') {
+          state.scratchpad = remote.scratchpad;
+          const sp = document.getElementById('scratchpad-textarea');
+          if (sp) sp.value = state.scratchpad;
+        }
+        if (remote.theme === 'light' || remote.theme === 'dark') {
+          state.theme = remote.theme;
+          applyTheme();
+        }
+        if (typeof remote.splitRatio === 'number') {
+          state.splitRatio = Math.min(80, Math.max(20, remote.splitRatio));
+        }
+        if (remote.splitLeftId) state.splitLeftId = remote.splitLeftId;
+        if (remote.splitRightId) state.splitRightId = remote.splitRightId;
+        state.updatedAt = typeof remote.updatedAt === 'number' ? remote.updatedAt : Date.now();
+
+        ensureValidSplitIds();
+
+        // Reload loaded iframes whose URL changed
+        state.apps.forEach(app => {
+          if (loadedIframes.has(app.id) && oldUrls.get(app.id) !== app.url) {
+            reloadApp(app.id);
+          }
+        });
+
+        if (!state.splitMode && state.activeView !== 'dashboard' && !newIds.has(state.activeView)) {
+          state.activeView = 'dashboard';
+        }
+
+        saveState(false);
+        syncWorkspaceView();
+      }
+
+      async function pullFromDrive({ silent = false, isStartup = false } = {}) {
+        if (!isDriveConfigured()) return false;
+        setDriveStatus('syncing');
+        try {
+          const res = await driveRequest('pull');
+          const remote = res.data;
+
+          if (!remote) {
+            if (isStartup && driveConfig.autoSync) {
+              await pushToDrive({ silent: true });
+              return true;
+            }
+            driveConfig.lastSyncedAt = Date.now();
+            saveDriveConfig();
+            setDriveStatus('synced');
+            if (!silent) showToast('Drive üzerinde henüz kayıtlı veri yok.');
+            return true;
+          }
+
+          const remoteTs = typeof remote.updatedAt === 'number' ? remote.updatedAt : 1;
+          const shouldAdopt = !isStartup || remoteTs > (state.updatedAt || 0) || !state.updatedAt;
+
+          if (shouldAdopt) {
+            applyRemoteData(remote);
+            if (!silent || isStartup) {
+              showToast("Google Drive'dan güncel veriler çekildi.");
+            }
+          }
+
+          driveConfig.lastSyncedAt = Date.now();
+          saveDriveConfig();
+          setDriveStatus('synced');
+          return true;
+        } catch (err) {
+          setDriveStatus('error');
+          if (!silent) showToast(`Drive çekme hatası: ${err.message}`);
+          return false;
+        }
+      }
+
+      async function pushToDrive({ silent = false } = {}) {
+        if (!isDriveConfigured()) return false;
+        setDriveStatus('syncing');
+        try {
+          await driveRequest('push', buildCloudPayload());
+          driveConfig.lastSyncedAt = Date.now();
+          saveDriveConfig();
+          setDriveStatus('synced');
+          if (!silent) showToast("Veriler Google Drive'a kaydedildi.");
+          return true;
+        } catch (err) {
+          setDriveStatus('error');
+          if (!silent) showToast(`Drive kaydetme hatası: ${err.message}`);
+          return false;
+        }
+      }
+
+      function scheduleAutoPush() {
+        if (!isDriveConfigured() || !driveConfig.autoSync) return;
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => {
+          pushToDrive({ silent: true });
+        }, 1200);
+      }
+
+      function openDriveSyncModal() {
+        document.getElementById('drive-script-url').value = driveConfig.scriptUrl || '';
+        document.getElementById('drive-pin-input').value = driveConfig.pin || '';
+        document.getElementById('drive-autosync-check').checked = driveConfig.autoSync !== false;
+        updateDriveUI();
+        openModal('drive-sync-modal');
       }
 
       function ensureValidSplitIds() {
@@ -2255,7 +2895,7 @@
       function toggleTheme() {
         state.theme = state.theme === 'dark' ? 'light' : 'dark';
         applyTheme();
-        saveState();
+        saveState(true);
       }
 
       function applySidebarCollapsed() {
@@ -2318,13 +2958,13 @@
           isDragging = false;
           resizer.classList.remove('dragging');
           stage.classList.remove('dragging');
-          saveState();
+          saveState(true);
         });
 
         resizer.addEventListener('dblclick', () => {
           state.splitRatio = 50;
           document.documentElement.style.setProperty('--split-ratio', '50%');
-          saveState();
+          saveState(true);
           showToast('Bölünmüş ekran %50 / %50 olarak sıfırlandı.');
         });
       }
@@ -2423,7 +3063,7 @@
           row.querySelector('.move-up-btn').addEventListener('click', () => {
             if (idx === 0) return;
             [state.apps[idx - 1], state.apps[idx]] = [state.apps[idx], state.apps[idx - 1]];
-            saveState();
+            saveState(true);
             renderManageAppList();
             syncWorkspaceView();
           });
@@ -2431,7 +3071,7 @@
           row.querySelector('.move-down-btn').addEventListener('click', () => {
             if (idx === state.apps.length - 1) return;
             [state.apps[idx + 1], state.apps[idx]] = [state.apps[idx], state.apps[idx + 1]];
-            saveState();
+            saveState(true);
             renderManageAppList();
             syncWorkspaceView();
           });
@@ -2449,7 +3089,7 @@
             unloadApp(app.id);
             state.apps = state.apps.filter(a => a.id !== app.id);
             ensureValidSplitIds();
-            saveState();
+            saveState(true);
             renderManageAppList();
             syncWorkspaceView();
             showToast(`${app.name} silindi.`);
@@ -2475,6 +3115,9 @@
           { label: 'Odak (Zen) Modunu Aç / Kapat', shortcut: 'Alt+Z', icon: ICONS.spark, action: toggleZenMode },
           { label: 'Koyu / Açık Tema Değiştir', shortcut: '', icon: ICONS.spark, action: toggleTheme },
           { label: 'Yeni Uygulama Ekle', shortcut: '', icon: ICONS.globe, action: () => openAppFormModal() },
+          { label: 'Google Drive Ayarları', shortcut: '', icon: ICONS.folder, action: openDriveSyncModal },
+          { label: "Google Drive'dan Şimdi Çek", shortcut: '', icon: ICONS.folder, action: () => pullFromDrive({ silent: false }) },
+          { label: "Google Drive'a Şimdi Gönder", shortcut: '', icon: ICONS.folder, action: () => pushToDrive({ silent: false }) },
           { label: 'Ayarlar & Yedekleme', shortcut: '', icon: ICONS.folder, action: () => { renderManageAppList(); openModal('manage-modal'); } }
         ];
         return cmds;
@@ -2519,7 +3162,7 @@
       /* ------------------------------------------------------------------------
          14. CLIPBOARD HELPER (IFRAME-SAFE)
          ------------------------------------------------------------------------ */
-      function copyToClipboard(text) {
+      function copyToClipboard(text, successMsg = 'URL panoya kopyalandı.') {
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
@@ -2528,7 +3171,7 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('URL panoya kopyalandı.');
+          showToast(successMsg);
         } catch (e) {
           showToast('Kopyalama başarısız oldu.');
         }
@@ -2564,12 +3207,14 @@
 
         document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
         document.getElementById('sidebar-add-app-btn').addEventListener('click', () => openAppFormModal());
+        document.getElementById('sidebar-drive-btn').addEventListener('click', openDriveSyncModal);
         document.getElementById('sidebar-manage-btn').addEventListener('click', () => {
           renderManageAppList();
           openModal('manage-modal');
         });
 
         // Topbar Actions
+        document.getElementById('drive-sync-pill').addEventListener('click', openDriveSyncModal);
         document.getElementById('cmd-open-btn').addEventListener('click', openCommandPalette);
         document.getElementById('topbar-split-btn').addEventListener('click', toggleSplitMode);
         document.getElementById('topbar-zen-btn').addEventListener('click', toggleZenMode);
@@ -2594,6 +3239,7 @@
           if (!state.splitMode) toggleSplitMode();
         });
         document.getElementById('qa-add-app-btn').addEventListener('click', () => openAppFormModal());
+        document.getElementById('qa-drive-btn').addEventListener('click', openDriveSyncModal);
         document.getElementById('qa-backup-btn').addEventListener('click', () => {
           renderManageAppList();
           openModal('manage-modal');
@@ -2609,7 +3255,7 @@
           clearTimeout(scratchTimer);
           scratchTimer = setTimeout(() => {
             state.scratchpad = scratchpadEl.value;
-            saveState();
+            saveState(true);
             scratchStatus.textContent = 'Otomatik kaydedildi';
           }, 350);
         });
@@ -2619,7 +3265,7 @@
           const newId = e.target.value;
           if (newId === state.splitRightId) state.splitRightId = state.splitLeftId;
           state.splitLeftId = newId;
-          saveState();
+          saveState(true);
           syncWorkspaceView();
         });
 
@@ -2627,7 +3273,7 @@
           const newId = e.target.value;
           if (newId === state.splitLeftId) state.splitLeftId = state.splitRightId;
           state.splitRightId = newId;
-          saveState();
+          saveState(true);
           syncWorkspaceView();
         });
 
@@ -2687,9 +3333,77 @@
             showToast(`${name} eklendi.`);
           }
 
-          saveState();
+          saveState(true);
           closeModal('app-form-modal');
           syncWorkspaceView();
+        });
+
+        // Google Drive Sync Modal Events
+        document.getElementById('drive-pin-toggle').addEventListener('click', () => {
+          const input = document.getElementById('drive-pin-input');
+          input.type = input.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('drive-config-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const url = document.getElementById('drive-script-url').value.trim();
+          const pin = document.getElementById('drive-pin-input').value.trim();
+          const autoSync = document.getElementById('drive-autosync-check').checked;
+          if (!url || !pin) return;
+
+          const connectBtn = document.getElementById('drive-connect-btn');
+          connectBtn.disabled = true;
+          connectBtn.textContent = 'Bağlanıyor...';
+          setDriveStatus('syncing');
+
+          try {
+            const pingRes = await driveRequest('ping', null, { scriptUrl: url, pin });
+            driveConfig.scriptUrl = url;
+            driveConfig.pin = pin;
+            driveConfig.autoSync = autoSync;
+            saveDriveConfig();
+            showToast(`Google Drive bağlandı (${pingRes.folder || 'StarnexusWorld'}).`);
+
+            if (pingRes.hasConfig) {
+              await pullFromDrive({ silent: false, isStartup: false });
+            } else {
+              await pushToDrive({ silent: false });
+            }
+          } catch (err) {
+            setDriveStatus('error');
+            showToast(`Bağlantı hatası: ${err.message}`);
+          } finally {
+            connectBtn.disabled = false;
+            connectBtn.textContent = 'Bağlan & Kaydet';
+          }
+        });
+
+        document.getElementById('drive-pull-btn').addEventListener('click', () => {
+          pullFromDrive({ silent: false, isStartup: false });
+        });
+
+        document.getElementById('drive-push-btn').addEventListener('click', () => {
+          pushToDrive({ silent: false });
+        });
+
+        document.getElementById('drive-disconnect-btn').addEventListener('click', () => {
+          clearTimeout(autoPushTimer);
+          driveConfig = {
+            scriptUrl: DEFAULT_DRIVE_SCRIPT_URL,
+            pin: '',
+            autoSync: true,
+            lastSyncedAt: null
+          };
+          saveDriveConfig();
+          document.getElementById('drive-script-url').value = driveConfig.scriptUrl;
+          document.getElementById('drive-pin-input').value = '';
+          setDriveStatus('disconnected');
+          showToast('Google Drive bağlantısı kesildi.');
+        });
+
+        document.getElementById('copy-apps-script-btn').addEventListener('click', () => {
+          const code = document.getElementById('apps-script-code').textContent;
+          copyToClipboard(code, 'Apps Script (Kod.gs) panoya kopyalandı.');
         });
 
         // Manage Modal Buttons
@@ -2735,7 +3449,7 @@
                   applyTheme();
                 }
                 ensureValidSplitIds();
-                saveState();
+                saveState(true);
                 renderManageAppList();
                 syncWorkspaceView();
                 showToast('Yedek başarıyla içe aktarıldı.');
@@ -2755,7 +3469,7 @@
           state.splitLeftId = 'voice-to-chat';
           state.splitRightId = 'starnexus-notes';
           state.splitRatio = 50;
-          saveState();
+          saveState(true);
           renderManageAppList();
           syncWorkspaceView();
           showToast('Varsayılan uygulamalar geri yüklendi.');
@@ -2828,6 +3542,7 @@
       function init() {
         initPWAManifest();
         loadState();
+        loadDriveConfig();
         applyTheme();
         applySidebarCollapsed();
         updateClock();
@@ -2835,6 +3550,11 @@
         initSplitResizer();
         bindEvents();
         syncWorkspaceView();
+        updateDriveUI();
+
+        if (isDriveConfigured() && driveConfig.autoSync) {
+          pullFromDrive({ silent: true, isStartup: true });
+        }
       }
 
       document.addEventListener('DOMContentLoaded', init);
